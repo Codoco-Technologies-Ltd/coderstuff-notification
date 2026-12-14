@@ -179,6 +179,7 @@ test("tells each person once, on the channels that reach them, in their language
   await take("deliveries.push", 2);
 
   assert.equal(email.to.email, "rina@acme.test");
+  assert.equal(email.database, database);
   assert.equal(email.subject, "Waiting for your approval: Two days");
   assert.equal(email.link, `https://acme.example.test/approvals/${String(sent.data.request_id)}`);
   assert.equal(tokens.at(-1)!.tid, tenant);

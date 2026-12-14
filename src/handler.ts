@@ -25,6 +25,8 @@ export interface Event {
 export interface Delivery {
   notification_id: string;
   tenant_id: string;
+  /** The company's database, where the consumer keeps what became of the message. */
+  database: string;
   channel: Exclude<Channel, "in_app">;
   priority: string;
   not_before: string | null;
@@ -141,6 +143,7 @@ export async function handle(event: Event, { core, databases, deliver, now }: De
     await deliver({
       notification_id: row.id,
       tenant_id: event.tenant_id,
+      database: found.database,
       channel: row.channel,
       priority: row.priority,
       not_before: row.not_before?.toISOString() ?? null,
